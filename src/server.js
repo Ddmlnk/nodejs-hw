@@ -6,7 +6,14 @@ import pino from 'pino-http';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(pino());
+app.use(
+  pino({
+    transport: {
+      target: 'pino-pretty',
+      options: { colorize: true },
+    },
+  }),
+);
 app.use(cors());
 app.use(express.json());
 
